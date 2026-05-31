@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: eye-lab-web
+    ports:
+      - "8765:8765"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8765"
+    volumes:
+      - ./fixation_prediction_model_fixed.h5:/app/fixation_prediction_model_fixed.h5:ro
+      - ./movement_classifier_fixed.pkl:/app/movement_classifier_fixed.pkl:ro
+      - ./emip_model_sample_100000.csv:/app/emip_model_sample_100000.csv:ro
+      - ./web/static:/app/web/static:ro
+      - ./web/app.py:/app/web/app.py:ro
+      - ./web/gaze.py:/app/web/gaze.py:ro
+      - ./web/engine.py:/app/web/engine.py:ro
+      - ./web/features.py:/app/web/features.py:ro
+      - ./web/config.py:/app/web/config.py:ro
+    restart: unless-stopped

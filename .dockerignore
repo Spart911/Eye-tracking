@@ -1,0 +1,19 @@
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.git
+.gitignore
+.ipynb_checkpoints
+**/.ipynb_checkpoints
+
+# Данные и ноутбук — в образ веба не нужны
+EMIP/
+*.ipynb
+hyperparameter_experiments_results.csv
+emip_model_sample_30000.csv
+
+# Старые/дублирующие модели (в образ копируются только *_fixed)
+fixation_prediction_model.h5
+movement_classifier.pkl

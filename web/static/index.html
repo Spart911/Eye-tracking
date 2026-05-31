@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Lab — веб-инференс</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>Eye Lab</h1>
+        <p class="subtitle">LSTM + Random Forest</p>
+      </div>
+      <div class="header-actions">
+        <button id="startBtn" class="btn btn-primary" type="button">Включить камеру</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">Сбросить буфер</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="video-panel">
+        <div class="video-wrap">
+          <video id="cameraVideo" playsinline muted autoplay></video>
+          <canvas id="overlayCanvas"></canvas>
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <p>Нажмите «Включить камеру» и разрешите доступ в браузере.</p>
+            <p class="muted small">Для камеры нужен HTTPS или localhost.</p>
+          </div>
+          <div class="legend">
+            <span class="dot dot-pupil"></span> зрачки
+            <span class="dot dot-gaze"></span> взгляд
+            <span class="dot dot-pred"></span> предсказанная фиксация
+            <span class="dot dot-trail"></span> след
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Тип движения</h2>
+          <div id="movementBadge" class="movement-badge idle">—</div>
+          <p id="statusText" class="muted">Камера выключена</p>
+        </div>
+
+        <div class="card metrics">
+          <h2>Координаты</h2>
+          <div class="metric-row">
+            <span class="label">Взгляд (X, Y)</span>
+            <span id="gazeVal" class="value">—</span>
+          </div>
+          <div class="metric-row">
+            <span class="label">След. фиксация</span>
+            <span id="predVal" class="value">—</span>
+          </div>
+          <div class="metric-row">
+            <span class="label">Окно LSTM</span>
+            <span id="bufferVal" class="value">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="card hint">
+          <p>Кадры отправляются на сервер для оценки взгляда (OpenCV) и инференса моделей. Отрисовка — в браузере, без дёрганья.</p>
+          <p class="muted small">Работает с любого устройства, если открыт URL сервера и разрешена камера.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>
